@@ -128,7 +128,7 @@ Watch out for:
    The HDMI board's screws went straight through its own holes, so its two clamps are spare. The Pi was then screwed down the same way, at the two corners by the pin header. The two clamp posts by the Pi
    came out with their screw holes covered by one thin layer, which has to be poked through.
 3. Deeper covers, so the jumper wires fit, with openings for common HDMI and USB-C plugs and holes for the laptop hook. The plate did
-   not change. Printed and assembled 2026-12-25, and the PiKVM works in it. The hook has not been confirmed on a laptop yet.
+   not change. Printed and assembled 2026-12-25, and the PiKVM works in it. The hook holds it on a laptop's lid.
 
 ## Printing
 

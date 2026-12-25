@@ -3,8 +3,8 @@
 A 3D-printed case for a DIY PiKVM: Raspberry Pi 3 Model B, C779 HDMI capture board,
 YD-RP2040 (Pico clone) and a 0.96" OLED screen.
 
-**Status (2026-12-25):** the case is printed and assembled, and the PiKVM works in it. The optional laptop hook has not been
-confirmed on a laptop yet.
+**Status (2026-12-25):** the case is printed and assembled, and the PiKVM works in it. The hook holds it on a
+laptop's lid. [See the photos](#photos).
 
 ## Start here
 
@@ -13,6 +13,7 @@ confirmed on a laptop yet.
 - [docs/history.md](docs/history.md): earlier designs, with pictures, and why each one changed
 - [docs/pages/](docs/pages/): web pages to open in a browser: a 3D viewer of the case and a wiring guide
 - [docs/sketches/](docs/sketches/): hand sketches and photos of the parts
+- [docs/photos/](docs/photos/): photos of the finished case
 
 ## Design
 
@@ -139,3 +140,29 @@ To change a gap, edit `FIT`, `RIM_GAP` or `HOLES` in `cad/mockup.py` and run bot
 - Generated files (STL, STEP, renders) go in `out/`, which Git ignores.
 - Slice with Bambu Studio or OrcaSlicer.
 - Print a small test of any tight fit before the full case.
+
+## Photos
+
+### Before: the bare parts
+
+![The Pi, HDMI board, Pico and screen joined by loose wires](docs/sketches/03-flat.jpeg)
+
+### After: in the case, hanging on a laptop
+
+![The case on the back of a laptop's lid, with its screen on](docs/photos/hanging-screen.jpg)
+
+HDMI and USB-C plug in from below, next to the Pi's Ethernet and USB jacks:
+
+![HDMI and USB-C plugged in below the Ethernet and USB jacks](docs/photos/ports.jpg)
+
+The hook, held by two PC screws, and the microSD opening:
+
+![The hook over the lid, seen from above](docs/photos/hook-from-above.jpg)
+
+The side with the Pi's power:
+
+![The side with the power, HDMI-out and audio openings](docs/photos/power-side.jpg)
+
+All that shows from the front:
+
+![The hook's lip over the top edge of the laptop](docs/photos/hook-from-the-front.jpg)
