@@ -69,6 +69,11 @@ lies flat against the lid. Both covers have the holes, which lets the power port
 
 ![The L hook](history/09-l-hook.jpg)
 
+## 8. Finished case
+
+The top cover was printed and the case closed up on 2026-12-25, with the PiKVM working inside. The first start failed with the target
+computer's HDMI and USB-C already plugged in, so the README now has a [starting order](../README.md#starting-it).
+
 ## Web pages
 
 GitHub shows these as code. Download or clone the repo, then open them in a browser.

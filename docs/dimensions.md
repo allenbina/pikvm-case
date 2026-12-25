@@ -101,10 +101,13 @@ photo of the real one, using its pins (2.54 apart) as a ruler.
 | Hole diameter | about 1.9 | Photo. Fits 1.5 pegs |
 | Pin spacing | 2.54 | Estimate |
 
-## Still to check
+## Never measured
 
-- [ ] Pi: micro-USB jack height, and how far the microSD card sticks out. The top cover shows both
-- [ ] Ribbon cable: about 150 long, read off photos
+The built case works without these. Measure them before making a tighter one.
+
+- Pi: micro-USB jack height, and how far the microSD card sticks out
+- Pico: USB-C height and overhang, and pin length below the board
+- Ribbon cable: about 150 long, read off photos
 
 ## Sketches
 

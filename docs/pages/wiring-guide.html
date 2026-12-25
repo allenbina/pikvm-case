@@ -90,6 +90,7 @@ a{color:inherit}
 <label for="c3"><input type="checkbox" id="c3"><span>Blue runs from GPIO16 on the Pi to 3V3 on the Pico.</span></label>
 <label for="c4"><input type="checkbox" id="c4"><span>Every other wire is still pushed all the way on.</span></label>
 <label for="c5"><input type="checkbox" id="c5"><span>Both Pi clamps are snug, and no screw touches the pins.</span></label>
+<p style="margin-top:1.4em"><strong>First start:</strong> power the Pi on its own. Once its screen is on, plug in the target computer's HDMI, then USB-C.</p>
 <p style="margin-top:1.4em">Wiring source: <a href="https://docs.pikvm.org/pico_hid/">PiKVM's Pico wiring guide</a>.</p></section>
 <script>{const K='pikvm-checks';let s={};try{s=JSON.parse(localStorage.getItem(K))||{}}catch{}
 for(const c of document.querySelectorAll('input')){c.checked=!!s[c.id];c.addEventListener('change',()=>{s[c.id]=c.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch{}})}}</script>

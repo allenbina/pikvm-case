@@ -3,8 +3,8 @@
 A 3D-printed case for a DIY PiKVM: Raspberry Pi 3 Model B, C779 HDMI capture board,
 YD-RP2040 (Pico clone) and a 0.96" OLED screen.
 
-**Status (2026-12-24):** the middle plate, bottom cover and screen test are printed and fit, and the PiKVM works on the
-plate. Next: the top cover and the laptop hook.
+**Status (2026-12-25):** the case is printed and assembled, and the PiKVM works in it. The optional laptop hook has not been
+confirmed on a laptop yet.
 
 ## Start here
 
@@ -35,6 +35,15 @@ printed clamps that come with the plate are spare.
 |---|---|---|
 | #6-32 | 3.15 mm | 3.9 mm |
 | M3 | 2.7 mm | 3.9 mm |
+
+## Starting it
+
+Start the PiKVM on the Pi's own power first. Once its screen is on, plug in the target computer's HDMI, then USB-C. The web page can take
+a few minutes to load.
+
+The built one once failed to start with both cables already plugged in, and started fine without them. The cause has not been found.
+One suspect is power leaking in from the target computer, so check the diode between the Pi's 5V and the Pico first: the
+[wiring guide](docs/pages/wiring-guide.html) shows which way it faces.
 
 ## Setup
 

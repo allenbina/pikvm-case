@@ -1,6 +1,6 @@
 # Layout ideas
 
-Every layout considered so far, including the ones not used. **Layout 4 was chosen and is being printed.**
+Every layout considered so far, including the ones not used. **Layout 4 was chosen and built.**
 
 Case sizes are rough estimates in mm (width x depth x height), worked out from [dimensions.md](dimensions.md)
 with 2 mm walls and room for posts and wires. Layout 4 is the only one modeled in CAD, so its size is exact.
@@ -71,7 +71,7 @@ open space beside the Pi. Its four wires tie the cover to the plate, so add a sm
 ![Under the lid: the screen on its pegs, held by the flat bar](images/mockup-screen.jpg)
 ![Hanging on a laptop lid, seen from the side](images/hanging.png)
 
-Made by [cad/mockup.py](../cad/mockup.py) . The case pieces are the ones that get printed, and the boards are simple blocks. No parts collide. The script also checks that each cover comes
+Made by [cad/mockup.py](../cad/mockup.py). The case pieces are the ones that get printed, and the boards are simple blocks. No parts collide. The script also checks that each cover comes
 off by itself, that the covers cannot slide sideways, that the Pi and HDMI board cannot move, that the microSD card slides out, and that the Pico is blocked in every direction. It includes the jumper
 plugs, but wires are only blocks of space, and some heights are guesses, marked `GUESS` in the code.
 
@@ -128,7 +128,7 @@ Watch out for:
    The HDMI board's screws went straight through its own holes, so its two clamps are spare. The Pi was then screwed down the same way, at the two corners by the pin header. The two clamp posts by the Pi
    came out with their screw holes covered by one thin layer, which has to be poked through.
 3. Deeper covers, so the jumper wires fit, with openings for common HDMI and USB-C plugs and holes for the laptop hook. The plate did
-   not change. The bottom cover and the screen test are printed and fit (2026-12-24). Next: the top cover and the hook.
+   not change. Printed and assembled 2026-12-25, and the PiKVM works in it. The hook has not been confirmed on a laptop yet.
 
 ## Printing
 
