@@ -4,3 +4,5 @@ out/
 .env
 # Third-party reference drawings: linked from docs/dimensions.md, not published
 docs/drawings/
+# Local Claude settings
+.claude/

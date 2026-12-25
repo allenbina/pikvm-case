@@ -76,7 +76,7 @@ The board was identified from photos by its labels, buttons and layout. An offic
 | Pin row center to long edge | 2.54 | Derived |
 | Board edge free for clips | about 1 per side | Estimate |
 | USB-C position | centered on the 22.86 edge | Scaled |
-| Board thickness | unknown | **Measure** |
+| Board thickness | 1.57 | Listed by [Cosmos](https://github.com/rianadon/Cosmos-Keyboards) for this board. **Measure** |
 | USB-C height and overhang | unknown | **Measure** |
 | Pin length below the board | unknown | **Measure** |
 

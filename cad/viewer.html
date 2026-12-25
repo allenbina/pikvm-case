@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PiKVM case mockup</title>
+<style>
+  :root { color-scheme: light dark; --bg:#e9ecf1; --panel:#fffffff2; --ink:#1c2230; --dim:#5a6375; --line:#cfd5df; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#171a21; --panel:#222732f2; --ink:#e8ebf2; --dim:#a2abbd; --line:#3a4150; } }
+  * { box-sizing:border-box }
+  body { margin:0; height:100vh; overflow:hidden; background:var(--bg); color:var(--ink); font:15px/1.4 system-ui,sans-serif }
+  canvas { position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:grab }
+  aside { position:absolute; left:12px; top:12px; width:220px; max-height:calc(100vh - 24px); overflow:auto; padding:14px; background:var(--panel); border:1px solid var(--line); border-radius:8px }
+  h1 { font-size:16px; margin:0 } p { margin:4px 0 12px; color:var(--dim); font-size:13px }
+  label { display:flex; align-items:center; gap:8px; padding:3px 0; cursor:pointer }
+  i { width:12px; height:12px; border-radius:3px; border:1px solid var(--line) }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:10px 0 }
+  button { font:inherit; font-size:14px; padding:6px; color:inherit; background:transparent; border:1px solid var(--line); border-radius:6px; cursor:pointer }
+  button:hover { border-color:var(--dim) }
+  input[type=range] { width:100% }
+</style>
+<canvas id="c"></canvas>
+<aside>
+  <h1>PiKVM case mockup</h1>
+  <p>Drag to turn, scroll to zoom. Rough blocks, not ready to print.</p>
+  <label for="ex">Pull apart</label>
+  <input type="range" id="ex" min="0" max="1" step="0.01" value="0">
+  <label><input type="checkbox" id="see" checked> See-through covers</label>
+  <div class="row" id="views"></div>
+  <div id="list"></div>
+</aside>
+<script>
+const PARTS = /*PARTS*/[];
+const $ = id => document.getElementById(id);
+const cv = $('c'), gl = cv.getContext('webgl2', {antialias:true, preserveDrawingBuffer:true});
+if (!gl) document.querySelector('p').textContent = 'This browser cannot show 3D (WebGL 2 is off).';
+const sh = (t,s) => { const o=gl.createShader(t); gl.shaderSource(o,s); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o };
+const pr = gl.createProgram();
+gl.attachShader(pr, sh(gl.VERTEX_SHADER, `#version 300 es
+in vec3 p; uniform mat4 m; uniform mat3 r; uniform vec3 o; out vec3 w; void main(){ w=r*(p+o); gl_Position=m*vec4(w,1.); }`));
+gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `#version 300 es
+precision highp float; in vec3 w; uniform vec4 c; out vec4 f; void main(){ vec3 n=normalize(cross(dFdx(w),dFdy(w)));
+float d=.42+.45*max(dot(n,normalize(vec3(.35,.6,.8))),0.)+.2*max(dot(n,normalize(vec3(-.8,.1,.4))),0.); f=vec4(c.rgb*d*c.a,c.a); }`));
+gl.linkProgram(pr); gl.useProgram(pr);
+const U = n => gl.getUniformLocation(pr,n), um=U('m'), ur=U('r'), uo=U('o'), uc=U('c');
+
+const LIFT = {'Top cover':52,'Screen':34,'Screen bracket':24,'Raspberry Pi':16,'Middle plate':0,'Ribbon cable':0,'HDMI board':-14,'Pi clamps':30,'HDMI clamps':-28,'Pico':-14,'Bottom cover':-40,'Laptop hook':-62};
+const on = {}, col = {};
+for (const q of PARTS) {
+  q.vao = gl.createVertexArray(); gl.bindVertexArray(q.vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(q.v), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr,0,'p'); gl.vertexAttribPointer(gl.getAttribLocation(pr,'p'),3,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(q.t), gl.STATIC_DRAW);
+  q.rgb = [1,3,5].map(i => parseInt(q.color.substr(i,2),16)/255);
+  if (q.name === 'Middle plate' || !(q.group in col)) col[q.group] = q.color;
+  on[q.group] = true;
+}
+for (const g in col) {
+  const l = document.createElement('label'), b = document.createElement('input'), s = document.createElement('i');
+  b.type='checkbox'; b.checked=true; b.onchange=()=>{on[g]=b.checked;draw()}; s.style.background=col[g]; l.append(b,s,g); $('list').append(l);
+}
+// yaw 0 looks at the front (USB, Ethernet and HDMI side)
+const VIEWS = {'Corner':[-38,28],'Front (ports)':[0,6],'Power side':[-90,6],'Back':[180,6],'Top':[0,89.9],'Underneath':[-25,-35]};
+let yaw=-38, tilt=28, dist=250;
+for (const n in VIEWS) { const b=document.createElement('button'); b.textContent=n; b.onclick=()=>{[yaw,tilt]=VIEWS[n];draw()}; $('views').append(b) }
+$('ex').oninput = $('see').onchange = () => draw();
+
+const C = [38,30,4.5];
+function draw() {
+  const k = devicePixelRatio||1, W = cv.clientWidth, H = cv.clientHeight;
+  cv.width=W*k; cv.height=H*k; gl.viewport(0,0,cv.width,cv.height);
+  gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  const a=yaw*Math.PI/180, t=tilt*Math.PI/180, ca=Math.cos(a), sa=Math.sin(a), ct=Math.cos(t), st=Math.sin(t);
+  // camera basis: toward the viewer, right, up
+  const f=[ct*ca,ct*sa,st], r=[-sa,ca,0], u=[-st*ca,-st*sa,ct];
+  gl.uniformMatrix3fv(ur,false,[r[0],u[0],f[0], r[1],u[1],f[1], r[2],u[2],f[2]]);
+  const n=5, z=3000, wide=W>700, d=dist*(W<H?H/W*.8:1), s=1/Math.tan(.3), x=s*H/W, sx=wide?.17:0;
+  gl.uniformMatrix4fv(um,false,[x,0,0,0, 0,s,0,0, -sx,0,-(z+n)/(z-n),-1, sx*d,0,d*(z+n)/(z-n)-2*z*n/(z-n),d]);
+  const e=+$('ex').value, glass=$('see').checked;
+  const one=(q,al)=>{ gl.uniform3f(uo,-C[0],-C[1],-C[2]+LIFT[q.group]*e); gl.uniform4f(uc,...q.rgb,al); gl.bindVertexArray(q.vao); gl.drawElements(gl.TRIANGLES,q.t.length,gl.UNSIGNED_INT,0) };
+  const cover=q=>q.group.endsWith('cover');
+  for (const q of PARTS) if (on[q.group] && !(glass&&cover(q))) one(q,1);
+  gl.depthMask(false); if (glass) for (const q of PARTS) if (on[q.group]&&cover(q)) one(q,.2); gl.depthMask(true);
+}
+let drag=null;
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{ if(!drag) return; yaw-=(e.clientX-drag[0])*.4; tilt=Math.max(-89.9,Math.min(89.9,tilt+(e.clientY-drag[1])*.4)); drag=[e.clientX,e.clientY]; draw() };
+cv.onpointerup=cv.onpointercancel=()=>drag=null;
+cv.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(90,Math.min(900,dist*Math.exp(e.deltaY*.001)));draw()},{passive:false});
+addEventListener('resize',draw); draw();
+</script>
+</html>
