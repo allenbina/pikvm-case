@@ -1,6 +1,8 @@
-"""Print files: the middle plate, its clamps and small fit tests.
+"""Print files: every piece of the case, and small fit tests.
 
 Run from the repo root:  .venv\\Scripts\\python cad\\prints.py
+Writes the pieces of the case. Add words to write the pieces with those in their
+names instead, for example 7- for the top cover, or 0- 2- 3- M3 for the fit tests.
 Writes one STL per piece to out/print/, already turned the right way up.
 Small dots tell the test sizes apart: 1 dot = first size, 2 = second, 3 = third.
 """
@@ -18,6 +20,7 @@ PICO_FITS = (.1, .2, .3)
 RIM_GAPS = (.15, .2, .3)
 M3_HOLES = (2.6, 2.7, 2.8)
 PC_HOLES = (3.0, 3.15, 3.3)      # #6-32
+CASE = ("plate-6-32", "1-clamps", "4-", "5-", "6-", "7-")
 
 
 def flip(s):
@@ -90,6 +93,7 @@ def pieces():
     yield "4-screen-bracket", m.bracket()[0], 1
     yield "5-bottom-cover", m.bottom_cover(), 1
     yield "6-laptop-hook", Location((0, 0, 0), (90, 0, 0)) * m.hook()[0], 1
+    yield "7-top-cover", flip(m.top_cover()), 1
     yield "3-rim-plate-corner", rim_plate(), 1
     for i, g in enumerate(RIM_GAPS, 1):
         yield f"3-rim-cover-corner-gap-{g}", rim_cover(g, i), 1
@@ -115,10 +119,9 @@ def check(shape, solids):
 
 
 def main():
-    """Every piece, or only those whose names contain a word given after the script."""
     DIR.mkdir(parents=True, exist_ok=True)
     for name, s, solids in pieces():
-        if sys.argv[1:] and not any(w in name for w in sys.argv[1:]):
+        if not any(w in name for w in sys.argv[1:] or CASE):
             continue
         b = s.bounding_box()
         s = Location((-b.center().X, -b.center().Y, -b.min.Z)) * s

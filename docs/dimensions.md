@@ -8,6 +8,8 @@ All sizes are in mm. The **Status** column says how far to trust each number:
 - **Scaled**: read off a drawing by proportion, so good to about 0.5 mm.
 - **Estimate**: from a listing or a similar part. Do not design a tight fit around it.
 - **Measured**: checked with calipers on the real part. Nothing has this status yet.
+- **Fits**: the printed part made to this size fits the real board.
+- **Photo**: read off a photo of the real part, so good to about 0.5 mm.
 
 ## Raspberry Pi 3 Model B v1.2
 
@@ -60,7 +62,9 @@ Source: size drawing on [BliKVM's C779 page](https://www.blikvm.com/docs/device-
 | Mounting holes | 4, diameter 2.75, for M2.5 screws | Drawing |
 | Hole spacing | 43 x 28 | Drawing |
 | Hole centers from each edge | 3.5 | Derived |
-| HDMI jack position, height and overhang | unknown | **Measure** |
+| HDMI jack height | about 6 | Photo |
+| HDMI jack center, from the outer long edge | about 18.7 | Photo |
+| HDMI jack overhang | about 2 | Photo |
 
 ## Pico clone: YD-RP2040
 
@@ -70,13 +74,13 @@ The board was identified from photos by its labels, buttons and layout. An offic
 
 | What | Value | Status |
 |---|---|---|
-| Board | 53.34 x 22.86 | Drawing |
+| Board | 53.34 x 22.86 | Drawing. Fits |
 | Mounting holes | none | Drawing |
 | Pin rows | 2 rows of 20, 17.78 apart, 48.26 long | Drawing |
 | Pin row center to long edge | 2.54 | Derived |
 | Board edge free for clips | about 1 per side | Estimate |
 | USB-C position | centered on the 22.86 edge | Scaled |
-| Board thickness | 1.57 | Listed by [Cosmos](https://github.com/rianadon/Cosmos-Keyboards) for this board. **Measure** |
+| Board thickness | 1.57 | Listed by [Cosmos](https://github.com/rianadon/Cosmos-Keyboards) for this board. Fits |
 | USB-C height and overhang | unknown | **Measure** |
 | Pin length below the board | unknown | **Measure** |
 
@@ -84,24 +88,23 @@ The four debug pins stick out of the end opposite the USB-C jack.
 
 ## Screen: 0.96" OLED, 4-pin I2C
 
-No drawing was found for this exact module. These come from similar ones, and makers vary.
+No drawing was found for this exact module. Makers sell this screen on boards from 26 to 33 wide, so the hole spacing was checked on a
+photo of the real one, using its pins (2.54 apart) as a ruler.
 
 | What | Value | Status |
 |---|---|---|
-| Board | 27.3 x 27.3 ([Winstar](https://www.winstar.com.tw/products/oled-module/graphic-oled-display/4-pin-oled.html)) | Estimate, **measure** |
-| Lit area | 21.74 x 10.86 (Winstar) | Estimate, **measure** |
-| Hole spacing | 23.6 x 23.6 ([Studio Pieters](https://www.studiopieters.nl/ssd1306-oled-display-complete-guide/)) | Estimate, **measure** |
-| Hole diameter | unknown | **Measure** |
+| Board | 27.3 x 27.3 ([Winstar](https://www.winstar.com.tw/products/oled-module/graphic-oled-display/4-pin-oled.html)) | Estimate |
+| Glass | 26.7 x 19.26 x 1.45 ([ER-OLED0.96-1](https://web.eng.fiu.edu/watsonh/intromicros/M14-I2C/ER-OLED0.96-1_Series_Datasheet.pdf)) | Estimate |
+| Lit area | 21.74 x 10.86 (same in every listing) | Estimate |
+| Lit area center, from the middle of the holes toward the pins | about 2.2 | Photo |
+| Hole spacing | 23.6 x 23.6 ([Studio Pieters](https://www.studiopieters.nl/ssd1306-oled-display-complete-guide/)) | Photo. Fits |
+| Hole diameter | about 1.9 | Photo. Fits 1.5 pegs |
 | Pin spacing | 2.54 | Estimate |
 
-## Still to measure
+## Still to check
 
-- [ ] Screen: board width and height, hole spacing, hole diameter, lit area and where it sits on the board
-- [ ] Pico: length, width, thickness, USB-C height and overhang, pin length
-- [ ] Pi: micro-USB jack height, and how far the microSD card sticks out
-- [ ] HDMI board: jack position, height and overhang
-- [ ] Ribbon cable: length and width
-- [ ] Screws: diameter, length and head size
+- [ ] Pi: micro-USB jack height, and how far the microSD card sticks out. The top cover shows both
+- [ ] Ribbon cable: about 150 long, read off photos
 
 ## Sketches
 

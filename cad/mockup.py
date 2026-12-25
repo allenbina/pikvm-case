@@ -1,7 +1,8 @@
-"""Rough mockup of the middle-plate layout (layout 4 in docs/layout-ideas.md).
+"""Model of the middle-plate layout (layout 4 in docs/layout-ideas.md).
 
-Not ready to print. The parts are simple blocks and most fits have no
-tolerances yet. It is for checking size and collisions.
+The plate, covers, screen bar and hook are the real pieces: cad/prints.py turns
+them into print files. The boards, plugs and wires are simple blocks for checking
+size and collisions.
 
 Run from the repo root:  .venv\\Scripts\\python cad\\mockup.py
 Writes out/mockup.html (3D viewer) and out/mockup.step.
@@ -92,17 +93,19 @@ OLED_X, OLED_Y = 18.85, 34.7   # over the pin header, so its plugs hang beside t
 OLED = 27.3
 OLED_T = 1.6               # GUESS: screen board thickness
 OLED_HOLES = 23.6 / 2      # hole centers, from the middle of the board
-OLED_HOLE = 2.0            # hole diameter, read off a photo
-LIT = 1.7                  # lit area sits this far toward the pins, read off a photo
-# The screen hangs on four pegs, and a bracket behind it holds it there
+OLED_HOLE = 1.9            # hole diameter, read off a photo
+LIT = 2.2                  # lit area sits this far toward the pins, read off a photo
+# The screen hangs on four pegs, and a flat bar behind it holds it there
 STAND = 1.6                # shoulder of each peg: room for the glass
-PEG = 1.8
-BR_PAD, BR_T = 1.5, 2.4    # the bracket's feet (they clear the parts on the board), and its thickness
+PEG = 1.5
+BR_PAD, BR_T = 1.2, 2.4    # gap that clears the parts on the screen's back, and the bar's thickness
 BR_SCREWS = [(OLED_X + OLED / 2 + a, OLED_Y + OLED / 2 - 4) for a in (-19, 19)]
 # --- clamps ---------------------------------------------------------------
 # PC screws are too thick for the boards' 2.75 holes. Two corners of each board
 # get a printed clamp: a pin through the board's hole, and a screw beside the
 # board. The covers press on the other two corners.
+# In the build the screws went straight through the boards' own holes instead, so
+# the clamps are spare.
 CLAMP = 2.2                # thickness
 PIN_D, PIN_HOLE = 2.5, 2.9
 BOSS_D = 7.2
@@ -188,12 +191,12 @@ def top_cover(screw="6-32"):
     # tab for the side screw
     # screen: window, four pegs, and two posts for the bracket's screws
     cx, cy = OLED_X + OLED / 2, OLED_Y + OLED / 2
-    t -= box(cx - 12, cx + 12, cy + LIT - 6.5, cy + LIT + 6.5, TOP_IN - 1, TOP_IN + 3)
+    t -= box(cx - 12, cx + 12, cy + LIT - 7, cy + LIT + 7, TOP_IN - 1, TOP_IN + 3)
     for x, y in peg_spots():
         t += cyl(x, y, TOP_IN - STAND, TOP_IN, 3.2)
-        t += cyl(x, y, TOP_IN - STAND - OLED_T - 1.2, TOP_IN - STAND, PEG)
+        t += cyl(x, y, TOP_IN - STAND - OLED_T - BR_PAD + .2, TOP_IN - STAND, PEG)
     back = TOP_IN - STAND - OLED_T - BR_PAD
-    t = join(t, [cyl(x, y, back + SQUEEZE, TOP_IN, LEG_D) for x, y in BR_SCREWS])
+    t = join(t, [cyl(x, y, back, TOP_IN, LEG_D) for x, y in BR_SCREWS])
     t = cut(t, [cyl(x, y, back - 1, TOP_IN + .8, HOLES[screw]) for x, y in BR_SCREWS])
     # front openings run down to the edge, so the cover drops over the jacks
     front = (IN_X[1] - 1, IN_X[1] + WALL + 1)
@@ -240,18 +243,12 @@ def peg_spots():
 
 
 def bracket():
-    """U-shaped, open toward the screen's plugs. Its feet press on the corners."""
-    cx, cy = OLED_X + OLED / 2, OLED_Y + OLED / 2
-    feet = TOP_IN - STAND - OLED_T
-    z0, z1 = feet - BR_PAD - BR_T, feet - BR_PAD
-    b = box(cx - 14.3, cx + 14.3, cy - 14.3, cy - 1, z0, z1)
-    b = join(b, [box(cx + s * 11.55 - 2.75, cx + s * 11.55 + 2.75, cy - 2, cy + 14.3, z0, z1)
-                 for s in (-1, 1)])
-    b += box(cx - 19, cx + 19, cy - 8, cy, z0, z1)
-    b = join(b, [cyl(x, y, z0, z1, 8) for x, y in BR_SCREWS])
-    b = join(b, [cyl(x, y, z1, feet, 5) for x, y in peg_spots()])
+    """Flat bar behind the screen. It only stops the screen falling off its pegs."""
+    z1 = TOP_IN - STAND - OLED_T - BR_PAD
+    z0 = z1 - BR_T
+    (xa, y), (xb, _) = BR_SCREWS
+    b = box(xa - 5, xb + 5, y - 5, y + 5, z0, z1)
     b = cut(b, [cyl(x, y, z0 - 1, z1 + 1, CLEAR) for x, y in BR_SCREWS])
-    b = cut(b, [cyl(x, y, z0 - 1, feet + 1, 2.4) for x, y in peg_spots()])
     heads = Compound([cyl(x, y, z0 - HEAD_H, z0, 8) for x, y in BR_SCREWS])
     return b, heads
 
@@ -597,7 +594,8 @@ def check_screen(parts):
     """Screen is held in every direction"""
     by, _ = named(parts)
     return [d for d in (
-        dict(x=.6), dict(x=-.6), dict(y=.6), dict(y=-.6), dict(z=.6), dict(z=-.6))
+        dict(x=.6), dict(x=-.6), dict(y=.6), dict(y=-.6), dict(z=.6), dict(z=-BR_PAD - .2),
+        dict(x=.6, z=-BR_PAD), dict(y=.6, z=-BR_PAD))      # still on its pegs when it sits back
         if not collisions([moved(by["Screen board"], **d), by["Top cover"], by["Screen bracket"]])]
 
 

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PiKVM wiring and clamps</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1f16);--ink:light-dark(#10231a,#eef5ef);--pcb:light-dark(#0b5a36,#07402a);--pale:light-dark(#ffe45c,#e3c62f);--line:light-dark(#b9c8bf,#35523f);--part:light-dark(#e4e1d8,#d8d5cb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(28px,5vw,60px) max(5vw,16px)}
+section>*,header>*{max-width:1100px;margin-inline:auto}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4.5vw,38px)}h3{font-size:21px}
+p,li{max-width:62ch}p{margin:0 0 1em}ol,ul{margin:0;padding-left:1.3em}li{margin-bottom:.6em}
+header,.g{background:var(--pcb);color:#fff}
+.y{background:var(--pale);color:#1c1a05}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(20px,4vw,48px);align-items:center}
+figure{margin:0}svg,img{display:block;width:100%;height:auto}
+.ph{position:relative}.ph svg{position:absolute;inset:0;height:100%}
+figcaption{font-size:15px;margin-top:8px}
+svg text{font:600 14px Barlow,system-ui,sans-serif}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px}
+.k svg{max-width:190px;fill:var(--part);stroke:#55594f;stroke-width:.25}
+.k circle{fill:#c8281e;stroke:none}
+label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);min-height:44px;max-width:70ch}
+input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#0b7a48}
+a{color:inherit}
+</style></head><body>
+<p style="max-width:none;margin:0;padding:14px max(5vw,16px);background:#1c1a05;color:#fff"><strong>An earlier step, kept for reference.</strong> The wiring still applies. The clamps turned out not to be needed: on the finished build, two screws per board go straight through the board's own holes. If you do that, make sure no screw head touches the Pi's pins. See the <a href="../history.md">design history</a>.</p>
+<header><div class="two"><div>
+<h1>Reconnect two wires, then clamp the Pi</h1>
+<p>Both wires run between the Raspberry Pi and the Pico, the small black board. Two of the four small printed pieces hold the Pi down.</p>
+<p><strong>Keep everything unplugged until both wires are back on.</strong></p></div>
+<figure><svg viewBox="0 0 400 350" role="img" aria-label="Red wire from the Pi's 5 volt pin, through the diode with its stripe on the orange side, to the orange wire on the Pico's Vin pin. Blue wire from the Pi's GPIO16 to the Pico's 3V3 pin.">
+<rect x="6" y="16" width="112" height="318" rx="10" fill="#1d8a57"/><text x="20" y="42" fill="#fff">Raspberry Pi</text>
+<rect x="282" y="16" width="112" height="318" rx="6" fill="#141414"/><text x="330" y="42" fill="#fff">Pico</text>
+<rect x="316" y="312" width="44" height="28" rx="6" fill="#c9ccd1"/><text x="308" y="304" fill="#fff">USB-C</text>
+<g fill="#ffd83a"><rect x="104" y="92" width="14" height="16"/><rect x="104" y="222" width="14" height="16"/><rect x="282" y="92" width="14" height="16"/><rect x="282" y="222" width="14" height="16"/></g>
+<g fill="#fff"><text x="98" y="105" text-anchor="end">5V</text><text x="98" y="235" text-anchor="end">GPIO16</text><text x="304" y="105">Vin</text><text x="304" y="235">3V3</text></g>
+<g fill="none" stroke-width="7" stroke-linecap="round"><path d="M118 100H158" stroke="#ff4a3d"/><path d="M242 100H282" stroke="#ff9d4d"/><path d="M118 230C170 262 230 262 282 230" stroke="#58a6ff"/></g>
+<path d="M162 100H238" stroke="#dfe3e6" stroke-width="3"/><rect x="178" y="88" width="44" height="24" rx="4" fill="#111" stroke="#fff"/><rect x="208" y="88" width="8" height="24" fill="#e8ecef"/>
+<g fill="#fff" text-anchor="middle"><text x="200" y="76">Diode</text><text x="200" y="134">Stripe toward</text><text x="200" y="151">orange</text><text x="200" y="278">Blue wire</text></g></svg>
+<figcaption>Simplified: this shows which wire goes where, not the exact pin positions.</figcaption></figure></div></header>
+
+<section><h2>Red joins orange through the diode</h2><div class="two"><div>
+<ol><li>Leave the red wire on the Pi and the diode in the red wire's plug.</li>
+<li>Push the diode's loose metal leg into the orange wire's empty plug.</li>
+<li>Check that the diode's silver stripe is on the orange side.</li>
+<li>Keep the bare legs away from the USB jacks and any other metal.</li></ol>
+<p>The diode lets power flow from the Pi to the Pico, but not back. Never join red and orange directly. For the final build, solder this joint and cover it with heat-shrink or tape.</p></div>
+<figure><div class="ph"><img src="pico-before.jpg" width="900" height="900" alt="The Pico before the wires came off, with the lower blue wire and the orange wire attached">
+<svg viewBox="0 0 900 900" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="7"><circle cx="672" cy="614" r="46"/><circle cx="760" cy="730" r="46"/></g><g fill="#fff" stroke="#000" stroke-width="7" paint-order="stroke" style="font-size:38px"><text x="640" y="545" text-anchor="end" style="font-size:38px">Blue on 3V3</text><text x="700" y="850" text-anchor="end" style="font-size:38px">Orange on Vin</text></g></svg></div>
+<figcaption>Before the wires came off. This is how the Pico end should look.</figcaption></figure></div></section>
+
+<section class="g"><h2>The loose blue wire goes on 3V3</h2><div class="two">
+<figure><div class="ph"><img src="pico-now.jpg" width="900" height="758" alt="The Pico now, with the loose blue plug and the empty 3V3 pin">
+<svg viewBox="0 0 900 758" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="7"><circle cx="158" cy="578" r="26"/><rect x="183" y="226" width="186" height="46" rx="8"/></g><g fill="#fff" stroke="#000" stroke-width="7" paint-order="stroke"><text x="20" y="540" style="font-size:38px">3V3 pin</text><text x="200" y="215" style="font-size:38px">Loose plug</text></g></svg></div>
+<figcaption>The pin names are printed along the edge of the Pico.</figcaption></figure>
+<div><ol><li>Find the edge of the Pico where the orange wire is plugged in.</li>
+<li>Count from the USB-C end: Vout, Vin, GND, 23, <strong>3V3</strong>. It's the fifth pin.</li>
+<li>Push the loose blue plug onto that pin. Don't use the pins next to it.</li>
+<li>Check the Pi end of the same wire. It should be on <strong>GPIO16</strong>: the third pin from the USB-jack end, on the row nearest the board's edge.</li></ol>
+<p>If the Pi end is on any other pin, stop and check the wiring guide linked below. This wire tells the Pi whether the Pico has power.</p></div></div></section>
+
+<section><h2>The four small pieces are clamps</h2>
+<p>A clamp holds a board down without a screw touching it. Its pin drops through the board's corner hole, and its screw goes into the plastic post beside the board.</p>
+<p>Lay them flat with the thin pin pointing up, as drawn here. The red dot is the pin and the open ring is for the screw.</p>
+<div class="k"><div><svg viewBox="0 0 16 17" aria-hidden="true"><path fill-rule="evenodd" d="M1.5 13.9L1.4 13.7L1.2 13.4L1.1 13.1L1.1 12.8L1.0 12.6L1.0 12.3L1.0 12.0L1.0 11.7L1.1 11.4L1.1 6.0L7.4 6.0L7.3 5.7L7.2 5.4L7.1 5.0L7.1 4.7L7.1 4.3L7.1 4.0L7.2 3.6L7.3 3.3L7.4 2.9L7.6 2.6L7.8 2.3L8.0 2.0L8.2 1.8L8.5 1.6L8.8 1.4L9.1 1.2L9.5 1.1L9.8 1.0L10.2 0.9L10.5 0.8L10.9 0.9L11.2 0.9L11.6 1.0L11.9 1.1L12.3 1.2L12.6 1.4L12.9 1.6L13.1 1.8L13.4 2.1L13.6 2.4L13.8 2.7L14.0 3.0L14.1 3.3L14.2 3.7L14.2 4.0L14.3 4.4L14.3 4.7L14.2 5.1L14.1 5.4L14.0 5.8L13.9 6.1L13.7 6.4L13.5 6.7L13.2 7.0L13.0 7.2L12.7 7.4L12.4 7.6L12.1 7.8L11.7 7.9L11.4 8.0L11.0 8.0L10.7 8.1L6.9 8.1L6.9 11.4L6.9 11.7L7.0 12.0L7.0 12.3L6.9 12.6L6.9 12.8L6.8 13.1L6.7 13.4L6.6 13.7L6.4 13.9L6.2 14.2L6.0 14.4L5.8 14.6L5.5 14.7L5.3 14.9L5.0 15.0L4.7 15.1L4.4 15.1L4.1 15.2L3.8 15.2L3.5 15.1L3.2 15.1L3.0 15.0L2.7 14.9L2.4 14.7L2.2 14.6L1.9 14.4L1.7 14.2ZM9.2 5.8L9.4 5.9L9.5 6.0L9.7 6.1L9.9 6.2L10.0 6.3L10.2 6.3L10.4 6.4L10.6 6.4L10.8 6.4L11.0 6.4L11.2 6.3L11.4 6.3L11.6 6.2L11.7 6.1L11.9 6.0L12.0 5.8L12.2 5.7L12.3 5.5L12.4 5.4L12.5 5.2L12.5 5.0L12.6 4.8L12.6 4.6L12.6 4.5L12.6 4.3L12.6 4.1L12.5 3.9L12.5 3.7L12.4 3.5L12.3 3.3L12.2 3.2L12.0 3.0L11.9 2.9L11.7 2.8L11.6 2.7L11.4 2.6L11.2 2.6L11.0 2.5L10.8 2.5L10.6 2.5L10.4 2.5L10.2 2.5L10.0 2.6L9.9 2.7L9.7 2.8L9.5 2.9L9.4 3.0L9.2 3.1L9.1 3.3L9.0 3.4L8.9 3.6L8.8 3.8L8.8 4.0L8.7 4.2L8.7 4.3L8.7 4.5L8.7 4.7L8.8 4.9L8.8 5.1L8.9 5.3L9.0 5.5L9.1 5.6Z"/><circle cx="4.0" cy="12.2" r="1.25"/></svg><h3>L shape: use it</h3><p>Holds the Pi at the SD card end.</p></div>
+<div><svg viewBox="0 0 16 17" aria-hidden="true"><path fill-rule="evenodd" d="M1.7 14.2L1.6 13.9L1.4 13.7L1.2 13.4L1.1 13.1L1.1 12.8L1.0 12.6L1.0 12.3L1.0 12.0L1.0 11.7L1.1 11.4L1.1 4.5L3.1 4.5L3.1 4.1L3.2 3.7L3.2 3.4L3.4 3.1L3.5 2.7L3.7 2.4L3.9 2.2L4.2 1.9L4.4 1.7L4.7 1.4L5.0 1.3L5.3 1.1L5.7 1.0L6.0 0.9L6.4 0.9L6.7 0.8L7.1 0.9L7.4 0.9L7.8 1.0L8.1 1.2L8.4 1.3L8.7 1.5L9.0 1.7L9.3 2.0L9.5 2.2L9.7 2.5L9.9 2.8L10.0 3.2L10.2 3.5L10.2 3.8L10.3 4.2L10.3 4.5L10.2 4.9L10.2 5.3L10.1 5.6L10.0 5.9L9.8 6.2L9.6 6.5L9.4 6.8L9.1 7.1L8.9 7.3L8.6 7.5L8.2 7.7L7.9 7.8L7.6 7.9L7.2 8.0L6.9 8.0L6.9 11.4L6.9 11.7L7.0 12.0L7.0 12.3L7.0 12.6L6.9 12.8L6.8 13.1L6.7 13.4L6.6 13.7L6.4 13.9L6.2 14.2L6.0 14.4L5.8 14.6L5.5 14.7L5.3 14.9L5.0 15.0L4.7 15.1L4.4 15.1L4.1 15.2L3.8 15.2L3.5 15.1L3.2 15.1L3.0 15.0L2.7 14.9L2.4 14.7L2.2 14.6L2.0 14.4ZM5.2 5.8L5.4 5.9L5.5 6.0L5.7 6.1L5.9 6.2L6.1 6.3L6.2 6.3L6.4 6.4L6.6 6.4L6.8 6.4L7.0 6.4L7.2 6.3L7.4 6.3L7.6 6.2L7.7 6.1L7.9 6.0L8.0 5.8L8.2 5.7L8.3 5.5L8.4 5.4L8.5 5.2L8.5 5.0L8.6 4.8L8.6 4.6L8.6 4.5L8.6 4.3L8.6 4.1L8.5 3.9L8.5 3.7L8.4 3.5L8.3 3.3L8.2 3.2L8.0 3.0L7.9 2.9L7.7 2.8L7.6 2.7L7.4 2.6L7.2 2.6L7.0 2.5L6.8 2.5L6.6 2.5L6.4 2.5L6.2 2.5L6.1 2.6L5.9 2.7L5.7 2.8L5.5 2.9L5.4 3.0L5.2 3.1L5.1 3.3L5.0 3.4L4.9 3.6L4.8 3.8L4.8 4.0L4.8 4.2L4.7 4.3L4.7 4.5L4.8 4.7L4.8 4.9L4.8 5.1L4.9 5.3L5.0 5.5L5.1 5.6Z"/><circle cx="4.0" cy="12.2" r="1.25"/></svg><h3>Wider one: use it</h3><p>Holds the Pi at the USB-jack end.</p></div>
+<div><svg viewBox="0 0 16 17" aria-hidden="true"><g transform="translate(0 -4)"><path fill-rule="evenodd" d="M2.2 10.6L1.9 10.4L1.7 10.1L1.5 9.8L1.3 9.5L1.2 9.2L1.1 8.8L1.1 8.5L1.0 8.1L1.0 7.8L1.1 7.4L1.1 7.1L1.2 6.8L1.4 6.4L1.6 6.1L1.8 5.8L2.0 5.5L2.2 5.3L2.5 5.1L2.8 4.9L3.1 4.7L3.5 4.6L3.8 4.5L4.2 4.4L4.5 4.4L4.9 4.4L5.2 4.5L5.5 4.5L5.9 4.6L6.2 4.8L6.5 4.9L6.8 5.1L7.1 5.4L7.3 5.6L7.5 5.9L10.5 5.9L10.8 5.8L11.1 5.7L11.3 5.6L11.6 5.5L11.9 5.5L12.2 5.5L12.5 5.5L12.8 5.6L13.1 5.7L13.4 5.8L13.6 6.0L13.9 6.1L14.1 6.3L14.3 6.5L14.5 6.8L14.6 7.0L14.8 7.3L14.9 7.6L15.0 7.9L15.0 8.2L15.0 8.5L15.0 8.8L15.0 9.1L14.9 9.3L14.8 9.6L14.7 9.9L14.5 10.2L14.4 10.4L14.2 10.6L13.9 10.8L13.7 11.0L13.4 11.1L13.2 11.3L12.9 11.4L12.6 11.4L12.3 11.5L12.0 11.5L5.5 11.5L5.1 11.6L4.8 11.6L4.4 11.6L4.1 11.6L3.7 11.5L3.4 11.4L3.0 11.2L2.7 11.1L2.5 10.9ZM3.2 9.3L3.3 9.5L3.5 9.6L3.7 9.7L3.8 9.8L4.0 9.8L4.2 9.9L4.4 9.9L4.6 9.9L4.8 9.9L5.0 9.9L5.2 9.9L5.3 9.8L5.5 9.7L5.7 9.6L5.8 9.5L6.0 9.4L6.1 9.2L6.2 9.1L6.3 8.9L6.4 8.8L6.5 8.6L6.5 8.4L6.6 8.2L6.6 8.0L6.6 7.8L6.5 7.6L6.5 7.4L6.4 7.2L6.3 7.1L6.2 6.9L6.1 6.8L6.0 6.6L5.8 6.5L5.7 6.4L5.5 6.3L5.3 6.2L5.2 6.1L5.0 6.1L4.8 6.1L4.6 6.0L4.4 6.1L4.2 6.1L4.0 6.2L3.8 6.2L3.7 6.3L3.5 6.4L3.3 6.5L3.2 6.7L3.1 6.8L3.0 7.0L2.9 7.2L2.8 7.3L2.7 7.5L2.7 7.7L2.7 7.9L2.7 8.1L2.7 8.3L2.7 8.5L2.8 8.7L2.9 8.8L3.0 9.0L3.1 9.2Z"/><circle cx="12.0" cy="8.5" r="1.25"/></g><g transform="translate(0 5)"><path fill-rule="evenodd" d="M2.2 10.7L2.0 10.4L1.7 10.2L1.5 9.8L1.4 9.5L1.2 9.2L1.1 8.9L1.1 8.5L1.0 8.2L1.0 7.8L1.1 7.4L1.1 7.1L1.2 6.7L1.4 6.4L1.6 6.1L1.8 5.8L2.0 5.5L2.3 5.3L2.5 5.1L2.8 4.9L3.2 4.7L3.5 4.6L3.8 4.5L4.2 4.4L4.6 4.4L4.9 4.4L5.3 4.5L5.6 4.5L6.0 4.7L6.3 4.8L6.6 5.0L6.9 5.2L10.4 5.2L10.6 5.0L10.9 4.9L11.2 4.8L11.5 4.8L11.8 4.7L12.1 4.7L12.4 4.7L12.6 4.8L12.9 4.8L13.2 5.0L13.5 5.1L13.7 5.2L14.0 5.4L14.2 5.6L14.4 5.9L14.6 6.1L14.7 6.4L14.8 6.6L14.9 6.9L15.0 7.2L15.0 7.5L15.0 7.8L15.0 8.1L14.9 8.4L14.9 8.7L14.7 9.0L14.6 9.2L14.4 9.5L14.2 9.7L14.0 9.9L13.8 10.1L13.6 10.3L13.3 10.4L13.0 10.5L12.7 10.6L12.4 10.7L12.1 10.7L11.8 10.7L11.6 10.7L11.3 10.6L7.1 10.6L6.8 10.8L6.6 11.0L6.2 11.2L5.9 11.4L5.6 11.5L5.2 11.6L4.9 11.6L4.5 11.6L4.1 11.6L3.8 11.5L3.4 11.4L3.1 11.3L2.8 11.1L2.5 10.9ZM3.2 9.3L3.3 9.5L3.5 9.6L3.6 9.7L3.8 9.8L4.0 9.8L4.2 9.9L4.4 9.9L4.6 9.9L4.8 9.9L5.0 9.9L5.1 9.9L5.3 9.8L5.5 9.7L5.7 9.6L5.8 9.5L6.0 9.4L6.1 9.2L6.2 9.1L6.3 8.9L6.4 8.8L6.5 8.6L6.5 8.4L6.6 8.2L6.6 8.0L6.6 7.8L6.5 7.6L6.5 7.4L6.4 7.2L6.3 7.1L6.2 6.9L6.1 6.8L6.0 6.6L5.8 6.5L5.7 6.4L5.5 6.3L5.3 6.2L5.1 6.1L5.0 6.1L4.8 6.1L4.6 6.0L4.4 6.1L4.2 6.1L4.0 6.2L3.8 6.2L3.6 6.3L3.5 6.4L3.3 6.5L3.2 6.7L3.1 6.8L3.0 7.0L2.9 7.2L2.8 7.3L2.7 7.5L2.7 7.7L2.7 7.9L2.7 8.1L2.7 8.3L2.7 8.5L2.8 8.7L2.9 8.8L3.0 9.0L3.1 9.2Z"/><circle cx="12.0" cy="7.7" r="1.25"/></g></svg><h3>Slim pair: spares</h3><p>Made for the HDMI board, which its own screws already hold.</p></div></div></section>
+
+<section class="y"><h2>Clamp the two corners by the pin header</h2>
+<div class="two"><figure><div class="ph"><img src="posts.jpg" width="900" height="382" alt="The two round posts beside the Pi's pin header">
+<svg viewBox="0 0 900 382" aria-hidden="true"><g fill="none" stroke="#ffe45c" stroke-width="7"><circle cx="233" cy="238" r="46"/><circle cx="751" cy="145" r="42"/></g><g fill="#fff" stroke="#000" stroke-width="7" paint-order="stroke"><text x="20" y="180" style="font-size:36px">USB end</text><text x="640" y="290" style="font-size:36px">SD card end</text></g></svg></div>
+<figcaption>The two posts. Each has a screw hole hidden under a thin skin of plastic.</figcaption></figure>
+<figure><svg viewBox="0 0 400 225" role="img" aria-label="Side view: the clamp lies across the board and the post, its pin goes down through the Pi's corner hole and a screw goes through its ring into the post.">
+<g stroke="#1c1a05" stroke-width="1.5"><rect x="20" y="186" width="350" height="22" fill="#fff"/><rect x="60" y="122" width="76" height="64" fill="#fff"/><rect x="226" y="106" width="74" height="80" fill="#fff"/><rect x="20" y="106" width="160" height="16" fill="#1d8a57"/><rect x="60" y="84" width="240" height="22" fill="#f4f1e6"/><rect x="87" y="106" width="22" height="42" fill="#c8281e"/><rect x="254" y="84" width="18" height="78" fill="#aeb4ba"/><rect x="236" y="58" width="54" height="26" rx="3" fill="#aeb4ba"/></g>
+<g fill="#1c1a05"><text x="66" y="74">Clamp</text><text x="263" y="48" text-anchor="middle">Screw</text><text x="24" y="100" style="font-size:13px">Pi</text><text x="310" y="150">Post</text><text x="142" y="145">Pin</text><text x="150" y="202">Plate</text></g></svg>
+<figcaption>Side view, not to scale.</figcaption></figure></div>
+<ol style="margin-top:28px"><li>Poke through the skin on both posts with a small screwdriver.</li>
+<li>Turn the clamp over so its pin points down. Push the pin through the Pi's corner hole, with the ring over the post.</li>
+<li>Put a silver hex screw through the ring and tighten it by hand until snug.</li>
+<li>Do the same at the other end.</li></ol>
+<p>Don't screw straight through these two Pi holes: a wide metal head could touch the 5V pin. The other two Pi corners stay loose until the top cover presses on them.</p></section>
+
+<section><h2>HDMI board: add washers</h2>
+<p>If the two screws feel snug, leave them where they are. Put an insulating washer under each screw head to keep the metal off the board.</p>
+<h2 style="margin-top:1.2em">Before you power it on</h2>
+<label for="c1"><input type="checkbox" id="c1"><span>Red, diode, orange are joined, with the stripe on the orange side.</span></label>
+<label for="c2"><input type="checkbox" id="c2"><span>The diode's bare legs touch nothing else.</span></label>
+<label for="c3"><input type="checkbox" id="c3"><span>Blue runs from GPIO16 on the Pi to 3V3 on the Pico.</span></label>
+<label for="c4"><input type="checkbox" id="c4"><span>Every other wire is still pushed all the way on.</span></label>
+<label for="c5"><input type="checkbox" id="c5"><span>Both Pi clamps are snug, and no screw touches the pins.</span></label>
+<p style="margin-top:1.4em">Wiring source: <a href="https://docs.pikvm.org/pico_hid/">PiKVM's Pico wiring guide</a>.</p></section>
+<script>{const K='pikvm-checks';let s={};try{s=JSON.parse(localStorage.getItem(K))||{}}catch{}
+for(const c of document.querySelectorAll('input')){c.checked=!!s[c.id];c.addEventListener('change',()=>{s[c.id]=c.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch{}})}}</script>
+</body></html>

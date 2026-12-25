@@ -1,9 +1,9 @@
 # Layout ideas
 
-Every layout considered so far, including the ones we may not use. **None is final yet.**
+Every layout considered so far, including the ones not used. **Layout 4 was chosen and is being printed.**
 
 Case sizes are rough estimates in mm (width x depth x height), worked out from [dimensions.md](dimensions.md)
-with 2 mm walls and room for posts and wires. Only layout 4 has been checked in CAD, as a rough mockup.
+with 2 mm walls and room for posts and wires. Layout 4 is the only one modeled in CAD, so its size is exact.
 "Front" is the side where the Pi's USB and Ethernet jacks come out.
 
 | Layout | Rough size | Printed pieces | Main problem |
@@ -11,7 +11,7 @@ with 2 mm walls and room for posts and wires. Only layout 4 has been checked in 
 | 1. Three layers | not estimated | 3 | More pieces than layout 2 for no gain |
 | 2. Two layers | 95 x 100 x 38 | 2 | Ribbon and screen wires tie the lid to the base |
 | 3. Flat | 130 x 95 x 28 | 2 | Large, and the power plug is boxed in |
-| 4. Middle plate | 72 x 94 x 48 (mockup) | 3 plus 4 clamps | Plate needs supports |
+| 4. Middle plate (chosen) | 72 x 94 x 70 | 3 plus the screen bar | Plate needs supports |
 
 ## Starting thoughts: which way things face
 
@@ -56,26 +56,22 @@ A flat plate in the middle carries the Pi on top and the HDMI board and Pico und
 - Bad: mounts on both faces of the plate cannot both print without supports. It prints upside down, with supports only between
   the Pi's side and the bed. The Pico holder prints without any.
 
-To check on the real parts:
-
-- Hang the HDMI board with its chips facing the plate. The ribbon then wraps around without a twist.
-- The ribbon needs to be about 120 mm or longer, plus some slack.
+The HDMI board hangs with its chips facing the plate, so the ribbon wraps around without a twist. The ribbon needs about 140 mm.
 
 Screen: it faces up, in the top cover, over the Pi's pin header, with its pins toward the outer wall. The plugs hang in the
 open space beside the Pi. Its four wires tie the cover to the plate, so add a small plug.
 
-### Mockup
-
-These pictures show the earlier, shallower covers for soldered wires, and the screen's old spot.
+### Model
 
 ![Closed, from the power and HDMI side](images/mockup-closed.jpg)
 ![Pulled apart](images/mockup-apart.jpg)
 
-![Back, with the microSD opening](images/mockup-back.jpg)
+![Back, with the microSD opening and the laptop hook](images/mockup-back.jpg)
 ![Underneath, bottom cover off](images/mockup-underneath.jpg)
-![The Pi and its two clamps](images/mockup-pi-clamps.jpg)
+![Under the lid: the screen on its pegs, held by the flat bar](images/mockup-screen.jpg)
+![Hanging on a laptop lid, seen from the side](images/hanging.png)
 
-Made by [cad/mockup.py](../cad/mockup.py) from simple blocks. No parts collide. The script also checks that each cover comes
+Made by [cad/mockup.py](../cad/mockup.py) . The case pieces are the ones that get printed, and the boards are simple blocks. No parts collide. The script also checks that each cover comes
 off by itself, that the covers cannot slide sideways, that the Pi and HDMI board cannot move, that the microSD card slides out, and that the Pico is blocked in every direction. It includes the jumper
 plugs, but wires are only blocks of space, and some heights are guesses, marked `GUESS` in the code.
 
@@ -86,8 +82,9 @@ How it goes together:
 - Each cover has its own three screws into the plate, so either one comes off without the other. All the boards stay on the plate.
   - Top: two from above, in the corners by the pin header, and one from the side, between the power and HDMI ports.
   - Bottom: three from below.
-- PC screws do not fit through the boards' holes. Two corners of each board get a small clamp: its pin goes through the board's
-  hole, and its screw goes into a post beside the board. The covers press on the other two corners.
+- Two screws hold each board, through its own holes: the HDMI board at the ribbon side, the Pi at the pin header side. The covers
+  press on the other two corners. The plate also has posts for four printed clamps, in case a screw does not go through. They were
+  not needed.
 - The Pi stands on 4 mm posts that are part of the plate. The HDMI board hangs on 7.5 mm posts, so its jack fits below the plate.
 - The wall on the power side touches the Pi's edge, with openings for power, HDMI and audio. There is no room for posts there,
   which is why that side uses the sideways screw. Tongues on the bottom cover fill the openings below the jacks.
@@ -99,8 +96,8 @@ How it goes together:
   [Cosmos keyboard generator](https://github.com/rianadon/Cosmos-Keyboards), which lists this same board: 0.1 clearance per side,
   1.5 rails, bumps that stick in 0.75. Unlike Cosmos, the board hangs upside down here, so the bumps carry its weight.
 
-- The screen has no screws of its own. It sits on four pegs under the lid, glass against the lid, and a U-shaped bracket behind it
-  holds it there. The bracket takes two PC screws, in posts beside the screen. Use screws with 5 to 7 mm of thread there: longer
+- The screen has no screws of its own. It sits on four pegs under the lid, glass against the lid, and a flat bar behind it
+  holds it there. The bar takes two PC screws, in posts beside the screen. Use screws with 5 to 7 mm of thread there: longer
   ones reach the outside of the lid.
 
 - An optional L-shaped hook hangs the case over a laptop's lid. It screws to the back end (the microSD end) with two PC screws, so
@@ -112,8 +109,7 @@ How it goes together:
 
 Watch out for:
 
-- The screen's hole size (2.0), hole spacing (23.6) and lit area are read off photos or from a similar screen. Print `4-screen-*`
-  before the top cover.
+- Makers sell this screen on boards of different sizes. For another one, print `screen-test` before the top cover.
 - Jumper plugs need deep covers: 38.5 inside above the plate's bottom face and 27 below it, for a case 70.3 tall. The plug length
   (14) is a guess and the bends are read off photos. With the wires soldered to the pins, 26 and 17 are enough (47.8 tall).
 - The orange Pico wire has to go through the notch by the pin header, not around the USB-C end, or the cover pinches it.
@@ -122,7 +118,7 @@ Watch out for:
 - The ribbon bends sharply at the back: there is about 1.5 mm between it and the wall.
 - The top cover's posts have walls of about 1 mm around the screw head channel.
 - The HDMI jack's height (6) and position are read off photos.
-- With the covers off, only the clamps hold the boards. Do not push hard on plugs then.
+- With the covers off, only two screws hold each board. Do not push hard on plugs then.
 - The corner by the audio and Ethernet jacks has no top screw. The rim keeps it in line, but nothing pulls it down.
 
 ### Versions
@@ -131,14 +127,9 @@ Watch out for:
 2. HDMI board flipped, Pi posts built in, clamps and holes for PC screws. Printed and assembled 2026-12-24, and the PiKVM works.
    The HDMI board's screws went straight through its own holes, so its two clamps are spare. The Pi was then screwed down the same way, at the two corners by the pin header. The two clamp posts by the Pi
    came out with their screw holes covered by one thin layer, which has to be poked through.
-3. Next: deeper covers, so the jumper wires fit. The plate does not change.
+3. Deeper covers, so the jumper wires fit, with openings for common HDMI and USB-C plugs and holes for the laptop hook. The plate did
+   not change. The bottom cover and the screen test are printed and fit (2026-12-24). Next: the top cover and the hook.
 
-## Small test prints to do first
+## Printing
 
-The first four apply to every layout. Pieces 1, 2, 3 and 5 are made by [cad/prints.py](../cad/prints.py), see the [README](../README.md#test-prints):
-
-1. Pico holder, with clearances of 0.1, 0.2 and 0.3 per side.
-2. Screw posts, with three hole sizes for each screw.
-3. A short piece of rim and plate edge, with gaps of 0.15, 0.2 and 0.3.
-4. The screen window and its four holes.
-5. For layout 4: the bare plate with its holes, to check the ribbon and wire paths.
+See the [README](../README.md#print-files) for the print files and the optional fit tests.
